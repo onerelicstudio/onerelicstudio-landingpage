@@ -2,8 +2,8 @@ export const site = {
   company: {
     name: "OneRelicStudio",
     tagline: "Giải pháp phần mềm cho doanh nghiệp, tích hợp AI vào vận hành.",
-    phone: "0963 470 449",
-    phoneHref: "tel:+84963470449",
+    phone: "0962 470 449",
+    phoneHref: "tel:+84962470449",
     email: "info@onerelicstudio.com",
   },
   nav: [
