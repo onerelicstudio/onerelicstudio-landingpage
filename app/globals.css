@@ -1,26 +1,269 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-ink: #0f172a;
+  --color-muted: #475569;
+  --color-line: #e2e8f0;
+  --color-accent: #0f3d73;
+  --color-accent-dark: #0c325e;
+  --color-spot: #f4f7fb;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #ffffff;
+  color: var(--color-ink);
+}
+
+::selection {
+  background: #d6e4f5;
+}
+
+.bg-hero {
+  background-color: #f3f7fb;
+  background-image:
+    radial-gradient(ellipse 70% 80% at 0% 0%, rgba(15, 61, 115, 0.16), transparent 58%),
+    radial-gradient(ellipse 45% 50% at 100% 100%, rgba(15, 61, 115, 0.1), transparent 52%),
+    radial-gradient(circle, rgba(15, 61, 115, 0.22) 1.15px, transparent 1.25px);
+  background-size: auto, auto, 22px 22px;
+}
+
+.bg-grid {
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(rgba(15, 61, 115, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 61, 115, 0.045) 1px, transparent 1px);
+  background-size: 52px 52px;
+}
+
+.bg-products {
+  background-color: #e7eef6;
+  background-image:
+    radial-gradient(ellipse 42% 55% at 8% 12%, rgba(15, 61, 115, 0.14), transparent 62%),
+    radial-gradient(ellipse 36% 48% at 96% 88%, rgba(15, 61, 115, 0.1), transparent 60%);
+}
+
+.process-graph {
+  position: relative;
+  display: grid;
+  gap: 1.75rem;
+  margin: 3rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.process-graph li {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 1rem;
+  align-items: start;
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.process-graph.is-playing li {
+  animation: process-in 0.55s ease both;
+}
+
+.process-node {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: 56px;
+  height: 56px;
+  place-items: center;
+  border-radius: 999px;
+  background: #0f3d73;
+  color: #fff;
+  font-weight: 600;
+}
+
+.process-graph.is-playing .process-node {
+  animation: process-node 5.4s ease-in-out both;
+}
+
+.process-graph li:nth-child(1) .process-node { animation-delay: 0.2s; }
+.process-graph li:nth-child(2) .process-node { animation-delay: 1.3s; }
+.process-graph li:nth-child(3) .process-node { animation-delay: 2.4s; }
+.process-graph li:nth-child(4) .process-node { animation-delay: 3.5s; }
+.process-graph li:nth-child(5) .process-node { animation-delay: 4.6s; }
+
+.process-graph::before,
+.process-graph::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: 8px;
+  left: 27px;
+  width: 2px;
+  background: #d7e2ee;
+  pointer-events: none;
+}
+
+.process-graph::before {
+  bottom: 8px;
+}
+
+.process-graph::after {
+  height: 0;
+  background: #0f3d73;
+  transform-origin: top center;
+}
+
+.process-graph.is-playing::after {
+  animation: process-draw-y 5.4s ease forwards;
+}
+
+@media (min-width: 900px) {
+  .process-graph {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .process-graph li {
+    display: block;
+    text-align: center;
+  }
+
+  .process-node {
+    margin: 0 auto 1rem;
+  }
+
+  .process-graph::before,
+  .process-graph::after {
+    top: 27px;
+    bottom: auto;
+    left: 8%;
+    width: 84%;
+    height: 2px;
+  }
+
+  .process-graph::before {
+    right: 8%;
+  }
+
+  .process-graph::after {
+    width: 0;
+    transform-origin: left center;
+  }
+
+  .process-graph.is-playing::after {
+    animation-name: process-draw-x;
+  }
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes process-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes process-node {
+  0%, 14%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(15, 61, 115, 0);
+  }
+
+  7% {
+    transform: scale(1.14);
+    box-shadow: 0 0 0 12px rgba(15, 61, 115, 0.16);
+  }
+}
+
+@keyframes process-draw-x {
+  0% { width: 0; }
+  78% { width: 84%; }
+  100% { width: 84%; }
+}
+
+@keyframes process-draw-y {
+  0% { height: 0; }
+  78% { height: calc(100% - 16px); }
+  100% { height: calc(100% - 16px); }
+}
+
+.enter {
+  animation: reveal-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(44px);
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enter {
+    animation: none;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .process-graph li {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+
+  .process-node,
+  .process-graph::after,
+  .process-graph.is-playing .process-node,
+  .process-graph.is-playing::after {
+    animation: none;
+  }
+
+  .process-graph::after {
+    height: calc(100% - 16px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) and (min-width: 900px) {
+  .process-graph::after {
+    width: 84%;
+    height: 2px;
+  }
+}
+
+.bg-ai {
+  background-color: #0f3d73;
+  background-image:
+    radial-gradient(circle at 88% 18%, rgba(255, 255, 255, 0.16), transparent 26%),
+    radial-gradient(circle at 8% 100%, rgba(255, 255, 255, 0.1), transparent 34%),
+    linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: auto, auto, 64px 64px, 64px 64px;
 }
