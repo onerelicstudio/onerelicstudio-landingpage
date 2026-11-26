@@ -25,3 +25,4 @@ Khi cần gửi mail, copy `.env.example` thành `.env.local` và điền `RESEN
 
 Import repo trên Vercel, hoặc chạy `npx vercel`. Thêm `RESEND_API_KEY` nếu muốn form gửi mail về `consultant@onerelicstudio.com`. Chưa trỏ domain `onerelicstudio.com`.
 # onerelicstudio-landingpage
+# onerelicstudio-landingpage
