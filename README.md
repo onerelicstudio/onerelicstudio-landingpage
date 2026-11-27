@@ -13,16 +13,10 @@ Mở http://localhost:3000
 
 Sửa câu chữ, sản phẩm và đối tác trong `content/site.ts`.
 
-## Form tư vấn
+## Liên hệ
 
-Form nhận tư vấn gửi về `consultant@onerelicstudio.com`, gửi từ `info@onerelicstudio.com`.
-
-Không có khóa mail thì form vẫn báo đã nhận, không gửi email đi đâu.
-
-Khi cần gửi mail, copy `.env.example` thành `.env.local` và điền `RESEND_API_KEY`. `CONTACT_FROM_EMAIL` phải là địa chỉ đã xác thực trên Resend.
+Nút nhận tư vấn mở ứng dụng mail của khách và soạn thư tới `consultant@onerelicstudio.com`. Trang không có form và không gửi mail từ server.
 
 ## Deploy Vercel
 
-Import repo trên Vercel, hoặc chạy `npx vercel`. Thêm `RESEND_API_KEY` nếu muốn form gửi mail về `consultant@onerelicstudio.com`. Chưa trỏ domain `onerelicstudio.com`.
-# onerelicstudio-landingpage
-# onerelicstudio-landingpage
+Import repo trên Vercel, hoặc chạy `npx vercel`. Chưa trỏ domain `onerelicstudio.com`.

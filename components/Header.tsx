@@ -29,7 +29,7 @@ export function Header() {
           ))}
         </nav>
         <a
-          href="#tu-van"
+          href={site.company.consultHref}
           className="hidden rounded-full bg-accent px-4 py-2 text-sm font-medium text-white hover:bg-accent-dark md:inline-flex"
         >
           Nhận tư vấn
@@ -58,7 +58,7 @@ export function Header() {
               </a>
             ))}
             <a
-              href="#tu-van"
+              href={site.company.consultHref}
               className="mt-2 rounded-full bg-accent px-4 py-2 text-center text-sm font-medium text-white"
               onClick={() => setOpen(false)}
             >

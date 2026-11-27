@@ -5,6 +5,8 @@ export const site = {
     phone: "0962 470 449",
     phoneHref: "tel:+84962470449",
     email: "info@onerelicstudio.com",
+    consultEmail: "consultant@onerelicstudio.com",
+    consultHref: "mailto:consultant@onerelicstudio.com?subject=Y%C3%AAu%20c%E1%BA%A7u%20t%C6%B0%20v%E1%BA%A5n",
   },
   nav: [
     { href: "#van-de", label: "Vấn đề" },
